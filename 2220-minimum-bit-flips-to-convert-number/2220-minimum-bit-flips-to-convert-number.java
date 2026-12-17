@@ -1,12 +1,13 @@
 class Solution {
     public int minBitFlips(int start, int goal) {
-        int n = start ^ goal;
-        int cnt = 0;
-        while(n !=0){
-            n = n &(n-1);
-            cnt++;
+        int xor = start ^ goal;
+        int count = 0;
+
+        while(xor != 0){
+            xor &= (xor-1);
+            count++;
         }
 
-        return cnt;
+        return count;
     }
 }
